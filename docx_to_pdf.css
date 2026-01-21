@@ -1,0 +1,104 @@
+/* PAGE BASE */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #eef1f5;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* FORM CARD */
+form {
+  background: #ffffff;
+  padding: 40px;
+  width: 320px;
+  border-radius: 12px;
+  border: 2px dotted #28a745;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+/* TITLE */
+h1 {
+  margin-top: 0;
+  color: #28a745;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* FILE INPUT */
+input[type="file"] {
+  margin: 20px 0;
+  padding: 12px;
+  width: 100%;
+  background: #fafafa;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+input[type="file"]:hover {
+  background: #f5f5f5;
+}
+
+/* UPLOAD BUTTON */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  background: #1e7e34;
+}
+
+/* LOADER CIRCLE */
+.circle {
+  width: 55px;
+  height: 55px;
+  border: 6px solid #28a745;
+  border-top: 6px solid #ccc;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 12px auto;
+  display: none;
+}
+
+/* STATUS TEXT */
+#statusText {
+  font-size: 15px;
+  color: #444;
+}
+
+/* SPIN ANIMATION */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* FADE ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOCX Converter</title>
+    <link rel="stylesheet" href="/docx_to_pdf_project/css/docx_to_pdf.css" />
+  </head>
+
+  <body>
+    <form id="docxForm" enctype="multipart/form-data">
+      <h1>DOCX to PDF</h1>
+
+      <input type="file" name="file" id="fileInput" required />
+
+      <button type="submit" id="uploadBtn">Upload DOCX</button>
+    </form>
+
+    <div
+      id="status"
+      style="display: none; text-align: center; margin-top: 20px"
+    >
+      <div class="circle" id="circle"></div>
+      <p id="statusText">Starting...</p>
+    </div>
+
+    <script src="/docx_to_pdf_project/js/docx_to_pdf.js"></script>
+  </body>
+</html>
