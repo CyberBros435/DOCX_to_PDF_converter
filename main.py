@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 import tempfile
 import os
 from fastapi import FastAPI, UploadFile, File
@@ -14,6 +16,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+# ✅ Serve CSS/JS folders as static
+app.mount("/css", StaticFiles(directory="css"), name="css")
+app.mount("/js", StaticFiles(directory="js"), name="js")
+
+# ✅ Serve the HTML page on "/"
+@app.get("/")
+def home():
+    return FileResponse("html/docx_to_pdf.html")
 
 
 @app.post("/convert-docx/")
@@ -61,3 +71,4 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(app, host="127.0.0.1", port=8500)
+
