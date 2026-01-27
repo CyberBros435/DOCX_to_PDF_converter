@@ -1,23 +1,58 @@
-# DOCX to PDF Converter (FastAPI + Aspose.Words)
+# DOCX to PDF Converter (FastAPI + Aspose.Words)  
+**Made by Cyber Bro's**
 
-A lightweight **DOCX → PDF** conversion service built with **FastAPI**.  
-Upload a `.docx` file and receive a converted `.pdf` as a streamed download.
+A lightweight **DOCX → PDF** conversion web application built with **FastAPI**.  
+Users can upload a `.docx` file and instantly download a converted `.pdf` through a clean web interface or API.
 
-> ✅ Works on **Windows / Linux / macOS** (any OS that can run Python).  
-> ⚠️ Uses **Aspose.Words for Python via .NET** (`aspose-words`) — this is a commercial library. Without a license, output may contain evaluation limitations/watermarks.
+> ✅ Works on **Windows / Linux / macOS**  
+> ✅ Frontend served directly by FastAPI (single link, no extra server)  
+> ⚠️ Uses **Aspose.Words for Python via .NET** (`aspose-words`) — a **commercial** library.  
+> Without a license, output may contain evaluation limitations or watermarks.
+
+---
+
+## Key Update (Important)
+
+Earlier, opening:
+
+```bash
+http://127.0.0.1:8500/
+```
+
+showed **404 Not Found** and CSS was not loading.
+
+### ✅ This is now FIXED
+- FastAPI now serves:
+  - the **HTML page** at `/`
+  - **CSS & JS** via `/static/`
+- Users only need to:
+  - run `python main.py`
+  - open **one link**
+
+This makes the project **non-developer friendly**.
 
 ---
 
 ## Features
 
-- Convert **DOCX to PDF** via a simple HTTP API
-- Streams the generated PDF back to the client
-- Temporary file handling (auto cleanup)
-- CORS enabled (`allow_origins=["*"]`) for easy frontend integration
-- Includes simple frontend files:
+- Convert **DOCX to PDF** via web UI or API
+- Streams the generated PDF back to the user
+- Automatic temporary file cleanup
+- CORS enabled for easy frontend integration
+- Fully working frontend:
   - `docx_to_pdf.html`
-  - `docx_to_pdf.js`
   - `docx_to_pdf.css`
+  - `docx_to_pdf.js`
+- Single-link execution (no `http.server` required)
+
+---
+
+## Tech Stack
+
+- **Backend:** Python, FastAPI, Uvicorn
+- **Document Engine:** Aspose.Words
+- **Frontend:** HTML, CSS, JavaScript
+- **Uploads:** python-multipart
 
 ---
 
@@ -28,19 +63,45 @@ Upload a `.docx` file and receive a converted `.pdf` as a streamed download.
 ├── main.py
 ├── requirements.txt
 ├── docx_to_pdf.html
-├── docx_to_pdf.js
 ├── docx_to_pdf.css
+├── docx_to_pdf.js
 └── README.md
 ```
 
 ---
 
-## Requirements
+## Static File Serving (How It Works)
 
-- Python **3.9+** recommended
-- pip / venv
-- Internet access for installing dependencies
-- Aspose.Words dependency (installed via `requirements.txt`)
+FastAPI is configured to serve static assets from the project root:
+
+```bash
+/static/docx_to_pdf.css
+/static/docx_to_pdf.js
+```
+
+The homepage is available at:
+
+```bash
+http://127.0.0.1:8500/
+```
+
+### HTML linking (already fixed)
+
+```bash
+<link rel="stylesheet" href="/static/docx_to_pdf.css">
+<script src="/static/docx_to_pdf.js" defer></script>
+```
+
+---
+
+## requirements.txt
+
+```bash
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+aspose-words
+```
 
 ---
 
@@ -53,143 +114,175 @@ cd DOCX_to_PDF_converter
 
 ---
 
-## Setup (Windows / Linux / macOS)
+## Setup & Run (Step-by-Step)
 
-### 1) Create & Activate Virtual Environment
+## ✅ Linux (Kali / Ubuntu / Debian)
 
-#### ✅ Windows (PowerShell)
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-#### ✅ Windows (CMD)
-```bat
-python -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-#### ✅ Linux / macOS (bash/zsh)
+### 1) Install prerequisites (if missing)
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip git
 ```
 
-### 2) Install Dependencies
-
+### 2) Create virtual environment
 ```bash
+python3 -m venv venv
+```
+
+### 3) Activate virtual environment
+```bash
+source venv/bin/activate
+```
+
+### 4) Install dependencies
+```bash
+pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+### 5) Run application
+```bash
+python3 main.py
+```
+
+### 6) Open in browser
+```bash
+http://127.0.0.1:8500/
 ```
 
 ---
 
-## Run the API Server
+## ✅ Windows (PowerShell)
 
-### Option A: Run using Python (as in `main.py`)
+```bash
+git clone https://github.com/CyberBros435/DOCX_to_PDF_converter.git
+cd DOCX_to_PDF_converter
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+python main.py
+```
 
+Open:
+```bash
+http://127.0.0.1:8500/
+```
+
+---
+
+## ✅ Windows (CMD)
+
+```bash
+git clone https://github.com/CyberBros435/DOCX_to_PDF_converter.git
+cd DOCX_to_PDF_converter
+python -m venv venv
+venv\Scripts\activate.bat
+pip install --upgrade pip
+pip install -r requirements.txt
+python main.py
+```
+
+---
+
+## ✅ macOS
+
+```bash
+git clone https://github.com/CyberBros435/DOCX_to_PDF_converter.git
+cd DOCX_to_PDF_converter
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+python3 main.py
+```
+
+---
+
+## One-Command Installation
+
+### Linux / macOS
+```bash
+git clone https://github.com/CyberBros435/DOCX_to_PDF_converter.git && cd DOCX_to_PDF_converter && python3 -m venv venv && source venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt
+```
+
+### Windows PowerShell
+```bash
+git clone https://github.com/CyberBros435/DOCX_to_PDF_converter.git; cd DOCX_to_PDF_converter; python -m venv venv; .\venv\Scripts\Activate.ps1; pip install --upgrade pip; pip install -r requirements.txt
+```
+
+---
+
+## How to Use (UI)
+
+1. Run:
 ```bash
 python main.py
 ```
 
-Server will run on:
-- `http://127.0.0.1:8500`
-
-### Option B: Run using Uvicorn directly
-
+2. Open:
 ```bash
-uvicorn main:app --host 127.0.0.1 --port 8500 --reload
+http://127.0.0.1:8500/
 ```
 
----
-
-## API Endpoint
-
-### `POST /convert-docx/`
-
-**Request:** `multipart/form-data` with a file field named `file`  
-**Response:** `application/pdf` streamed as `converted.pdf`
+3. Upload a `.docx` file  
+4. Click **Convert**  
+5. PDF downloads automatically
 
 ---
 
-## Test with cURL
+## API Usage
 
-### Linux / macOS
+### Endpoint
+```bash
+POST /convert-docx/
+```
+
+### Test with cURL (Linux/macOS)
 ```bash
 curl -X POST "http://127.0.0.1:8500/convert-docx/" \
-  -F "file=@/path/to/your-file.docx" \
-  --output converted.pdf
-```
-
-### Windows (PowerShell)
-```powershell
-curl.exe -X POST "http://127.0.0.1:8500/convert-docx/" `
-  -F "file=@C:\path\to\your-file.docx" `
+  -F "file=@/path/to/file.docx" \
   --output converted.pdf
 ```
 
 ---
 
-## Use from Browser (Frontend)
+## Common Issues (Solved)
 
-This repo contains a simple frontend (`docx_to_pdf.html` + JS/CSS).  
-Typical usage:
+### ❌ 404 on `/`
+✔ Fixed by serving HTML via FastAPI
 
-1. Clone and run the backend:
-   ```bash
-   git clone https://github.com/CyberBros435/DOCX_to_PDF_converter.git
-   cd DOCX_to_PDF_converter
-   uvicorn main:app --host 127.0.0.1 --port 8500 --reload
-   ```
-2. Open `docx_to_pdf.html` in your browser (double click), or serve it using a simple local server:
-   ```bash
-   python -m http.server 5500
-   ```
-3. Then open:
-   - `http://127.0.0.1:5500/docx_to_pdf.html`
+### ❌ CSS not loading
+✔ Fixed by serving static files via `/static/`
+
+### ❌ Browser cache
+✔ Use **Ctrl + Shift + R**
 
 ---
 
-## Notes & Limitations
+## Aspose.Words License
 
-- Only `.docx` files are accepted. If a different file is uploaded, the API returns:
-  ```json
-  {"error": "Only .docx files allowed"}
-  ```
-- Output filename is always returned as:
-  - `converted.pdf`
-- Temporary files are created and automatically removed after streaming finishes.
-- Aspose.Words may apply evaluation restrictions if you do not provide a license.
+Aspose.Words is **commercial software**.
+
+Without a license:
+- Watermarks or evaluation limits may appear
+
+License can be loaded at app startup if available.
 
 ---
 
-## Aspose.Words License (Optional)
+## Security Notes (Production)
 
-If you have an Aspose license, you can apply it before converting documents.  
-Typically you would load a license early in your app startup (example location: top of `main.py`).
-
-(Implementation depends on your license file type and how you want to store it.)
-
----
-
-## Security Considerations (Production)
-
-If deploying publicly:
-- Restrict CORS origins (don’t use `*` in production)
-- Add file size limits (e.g., via reverse proxy like Nginx)
-- Add authentication / rate limiting if needed
-- Validate file content (not only extension)
+- Restrict CORS origins
+- Add file size limits
+- Add authentication if exposed publicly
+- Validate file content (not extension only)
 
 ---
 
-## Contributing
+## Credits
 
-Pull requests are welcome. For major changes, open an issue first to discuss what you’d like to change.
-
----
-
-## License
-
-No license file is currently included in this repository.  
-If you want this project to be open-source, consider adding an MIT / Apache-2.0 license file.
+**Made by Cyber Bro's**  
+GitHub: https://github.com/CyberBros435
 
 ---
