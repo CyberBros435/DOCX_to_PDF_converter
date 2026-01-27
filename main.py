@@ -16,14 +16,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-# ✅ Serve CSS/JS folders as static
-app.mount("/css", StaticFiles(directory="css"), name="css")
-app.mount("/js", StaticFiles(directory="js"), name="js")
+# ✅ Serve current folder as static (CSS/JS)
+app.mount("/static", StaticFiles(directory="."), name="static")
 
 # ✅ Serve the HTML page on "/"
 @app.get("/")
 def home():
-    return FileResponse("html/docx_to_pdf.html")
+    return FileResponse("docx_to_pdf.html")
 
 
 @app.post("/convert-docx/")
@@ -71,4 +70,5 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(app, host="127.0.0.1", port=8500)
+
 
