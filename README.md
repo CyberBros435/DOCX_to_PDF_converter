@@ -1,5 +1,10 @@
 # DOCX to PDF Converter (FastAPI + Aspose.Words)  
 **Made by Cyber Bro's**
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-blue?style=flat)
+
 
 A lightweight **DOCX → PDF** conversion web application built with **FastAPI**.  
 Users can upload a `.docx` file and instantly download a converted `.pdf` through a clean web interface or API.
@@ -8,6 +13,25 @@ Users can upload a `.docx` file and instantly download a converted `.pdf` throug
 > ✅ Frontend served directly by FastAPI (single link, no extra server)  
 > ⚠️ Uses **Aspose.Words for Python via .NET** (`aspose-words`) — a **commercial** library.  
 > Without a license, output may contain evaluation limitations or watermarks.
+
+---
+
+## ⚡ Quick Start
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/CyberBros435/DOCX_to_PDF_converter.git
+cd DOCX_to_PDF_converter
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Run the server
+python main.py
+
+# 4. Open browser
+# Go to: http://127.0.0.1:8500/
+```
 
 ---
 
@@ -286,3 +310,4 @@ License can be loaded at app startup if available.
 GitHub: https://github.com/CyberBros435
 
 ---
+
